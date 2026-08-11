@@ -109,7 +109,13 @@ def test_ue_capture_claim_is_not_taken_by_linux_kinds(tmp_path: Path, monkeypatc
     body = enq.json()
     assert body["job"]["kind"] == "ue_capture"
     assert body["ue_host"] == "factory"
-    assert "F:\\Games" in body["job"]["payload"]["project_path"]
+    # Read the expected path out of the host profile rather than hard-coding a
+    # drive letter: this repo ships an example ue-hosts.json, so any literal here
+    # is a copy of one machine's layout and goes stale the moment it is edited.
+    assert (
+        ue_hosts_mod.get_host("factory")["project_dir"]
+        in body["job"]["payload"]["project_path"]
+    )
     assert body["job"]["payload"].get("force") is False
     assert body["job"]["payload"].get("max_systems") == 0
 
