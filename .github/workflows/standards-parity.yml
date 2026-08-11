@@ -18,3 +18,6 @@ jobs:
       app_repo: vellum
       verify_shell: "false"
       verify_foundation: "false"
+      # Public repo: hosted minutes are free here, and aiming a public repo at
+      # a self-hosted runner would let any fork PR execute code on the press.
+      runs-on: ubuntu-latest
